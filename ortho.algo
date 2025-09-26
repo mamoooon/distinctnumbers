@@ -1,0 +1,27 @@
+FUNCTION scolaire(a,b : ARRAY_OF INTEGER[]): INTEGER
+VAR
+    sum : INTEGER := 0
+BEGIN
+    FOR i FROM 1 TO a.length STEP 1  DO
+    sum := sum + a[i]*b[i]
+    END_FOR
+    RETURN sum ;
+END
+
+ALGORITHM algorithm princip
+VAR
+   t : array_name : ARRAY_OF INTEGER[] : [1,5];
+   v : array_name : ARRAY_OF INTEGER[] : [-5,1];
+   resultat : INTEGER ;
+BEGIN
+  IF (t.length <> v.length or t.length < 2 or t.length >3) THEN
+    write ("error")
+  ELSE
+    resultat := scolaire(t,v)
+    IF (resultat = 0) THEN
+       write ("ortho")
+    ELSE
+        write ("non ortho")
+    END_IF
+  
+END
