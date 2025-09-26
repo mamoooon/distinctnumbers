@@ -1,0 +1,34 @@
+ALGORITHM summ
+VAR
+    t: array_name : ARRAY_OF INTEGER[]: [2,4,5,1];
+    v: array_name : ARRAY_OF INTEGER[]: [4,1,3,8,10,66];
+    sum : INTEGER := 0
+    test : BOOLEAN := FALSE ;
+ BEGIN
+  FOR i FROM 1 TO t.length STEP 1  DO
+  test := FALSE ;
+  FOR j FROM 1 TO v.length STEP 1  DO
+  IF (t[j] = v[i]) THEN
+  test= TRUE   ;
+  break
+  END_IF
+  IF (test=FALSE) THEN
+    sum = sum+t[i]
+  END_IF
+  END_FOR
+
+  FOR i FROM 1 TO v.length STEP 1  DO
+  test := FALSE;
+  FOR j FROM 1 TO t.length STEP 1  DO
+   IF (v[i]=t[j]) THEN
+   test = TRUE ;
+   break
+   END_IF
+  END_FOR
+IF (test=FALSE) THEN
+   sum= sum + t[i]
+END_IF
+  END_FOR
+   write ("sum is :", sum)
+ 
+END
